@@ -30,11 +30,39 @@ fn main() {
     }
     
     let mut count = 0;
-    // O(n)
+    
     for di in &d {
-        if di.1.len() > 4 {
-            // identifica se na lista tem pelo menos 4 pontos que se conectam com a mesma distancia
-            // verifica as diagonais e se fechar soma 1
+        if di.1.len() > 2 {
+            // pra cada duas distancias iguais verifica se tem 4 pontos 
+            for i in 0..di.1.len(){
+                for j in (i+1)..di.1.len(){
+                    // se tem 4 pontos verifica se forma quadrado
+                    let (p1, p2) = di.1[i];
+                    let (p3, p4) = di.1[j];
+                    
+                    let mut d = Vec::new();
+                    
+                    let dx1 = p1.0 - p3.0;
+                    let dy1 = p1.1 - p3.1;
+                    d.push(dx1 * dx1 + dy1 * dy1);
+                    
+                    let dx2 = p2.0 - p3.0;
+                    let dy2 = p2.1 - p3.1;
+                    d.push(dx2 * dx2 + dy2 * dy2);
+                    
+                    let dx3 = p1.0 - p4.0;
+                    let dy3 = p1.1 - p4.1;
+                    d.push(dx3 * dx3 + dy3 * dy3);
+                    
+                    if d[0] > 0 &&
+                        d[0] == d[1] &&
+                        d[1] == d[2]
+                        {
+                            count+=1; // valid square
+                    }
+                    
+                }
+            }
         }
     }
     
@@ -44,5 +72,5 @@ fn main() {
 // **logic**
 // trees
 // for each pair calculate distance without square
-// count how many of groups with 4 equal elements we have
-
+// pra cada duas distancias iguais verifica se tem 4 pontos 
+// se tem 4 pontos verifica se forma quadrado
