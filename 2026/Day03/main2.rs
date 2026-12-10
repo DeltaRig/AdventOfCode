@@ -5,7 +5,7 @@ use std::fs;
 
 #[derive(Clone, Copy)]
 struct Tree(i32,i32);
-// O(n^2)
+
 fn main() {
     let input = fs::read_to_string("src/input.txt").unwrap();
     let mut trees: Vec<Tree> = Vec::new();
@@ -24,7 +24,10 @@ fn main() {
         for j in (i + 1)..trees.len() {
             let dx = trees[i].0 - trees[j].0;
             let dy = trees[i].1 - trees[j].1;
-            let s = dx * dx + dy * dy;
+            let s = dx * dx + dy * dy; // 
+            // a      h = dx^2 + dy^2  
+            // |  \h
+            // . _ b
             d.entry(s).or_default().push((trees[i], trees[j]));
         }
     }
@@ -32,7 +35,7 @@ fn main() {
     let mut count = 0;
     
     for di in &d {
-        if di.1.len() > 2 {
+        if di.1.len() >= 2 {
             // pra cada duas distancias iguais verifica se tem 4 pontos 
             for i in 0..di.1.len(){
                 for j in (i+1)..di.1.len(){
@@ -54,9 +57,14 @@ fn main() {
                     let dy3 = p1.1 - p4.1;
                     d.push(dx3 * dx3 + dy3 * dy3);
                     
+                    let dx4 = p2.0 - p4.0;
+                    let dy4 = p2.1 - p4.1;
+                    d.push(dx4 * dx4 + dy4 * dy4);
+                    
                     if d[0] > 0 &&
                         d[0] == d[1] &&
-                        d[1] == d[2]
+                        d[1] == d[2] &&
+                        d[2] == d[3]
                         {
                             count+=1; // valid square
                     }
