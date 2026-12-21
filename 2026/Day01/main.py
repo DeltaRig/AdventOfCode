@@ -13,7 +13,8 @@ with open("input.txt", "r") as f:
     lines = f.readlines()
 
 r = count(lines)
-topThree = sorted(r.items(), key=lambda x: x[1], reverse=False)[:3]
+r = sorted(r.items(), key=lambda x: x[1], reverse=False)
+topThree = r[:3]
 print("Top three numbers and their counts:", topThree)
 m = 1
 for number, count in topThree:
@@ -21,7 +22,7 @@ for number, count in topThree:
 print("Product of the top three numbers:", m)
 
 # part 2: find the three numbers with the lowest counts and multiply them together.
-lowestThree = sorted(r.items(), key=lambda x: x[1], reverse=False)[:3]
+lowestThree = r[-3:]
 print("Three numbers with the lowest counts:", lowestThree)
 m = 1
 for number, count in lowestThree:
