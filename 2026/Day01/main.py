@@ -9,6 +9,12 @@ def count(lines):
     # return top three
     return r
 
+def multiply(numbers):
+    m = 1
+    for number in numbers:
+        m *= number
+    return m
+
 with open("input.txt", "r") as f:
     lines = f.readlines()
 
@@ -16,15 +22,11 @@ r = count(lines)
 r = sorted(r.items(), key=lambda x: x[1], reverse=False)
 topThree = r[:3]
 print("Top three numbers and their counts:", topThree)
-m = 1
-for number, count in topThree:
-    m *= number
+m = multiply([number for number, count in topThree])
 print("Product of the top three numbers:", m)
 
 # part 2: find the three numbers with the lowest counts and multiply them together.
 lowestThree = r[-3:]
 print("Three numbers with the lowest counts:", lowestThree)
-m = 1
-for number, count in lowestThree:
-    m *= number
+m = multiply([number for number, count in lowestThree])
 print("Product of the three numbers with the lowest counts:", m)
