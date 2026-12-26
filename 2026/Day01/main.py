@@ -6,7 +6,6 @@ def count(lines):
     for line in lines:
         # each line contains an number
         r[int(line.strip())] = r.get(int(line.strip()), 0) + 1
-    # return top three
     return r
 
 def multiply(numbers):
