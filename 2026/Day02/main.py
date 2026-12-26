@@ -1,19 +1,20 @@
 # Advent of code 2026
 # Daniela Rigoli
 from collections import Counter
-c = "roygbv"
+c = "roygbv" 
+idx = {char: i for i, char in enumerate(c)} # mapping each char
 
 def waypoint1(ins):
-    global c
+    global idx
     pos = 0
     t = 0
 
     for i in ins:
-        d = 1
+        n = idx[i]
+        d = (n - pos) % 6
 
-        while c[(pos + d) % 6] != i:
-            d += 1
-
+        if d == 0:
+            d = 6
         t += d
         pos = (pos + d) % 6
 
@@ -27,16 +28,16 @@ def waypoint2(disp):
     while sum(disp.values()) > 0:
         d = 6
 
-        # Começa pela cor onde o robô está
+        # Start from the color where the robot is
         b = c[pos]
 
-        # Procura a melhor instrução disponível
+        # the best one will be the one with the highest count
+        # but if there are none, we will go to the previous color in the sequence
         while disp[b] <= 0:
             pos_busca = (c.index(b) - 1) % 6
             b = c[pos_busca]
             d -= 1
-
-        # Executa o movimento
+        # move
         t += d
         pos = (pos + d) % 6
         disp[b] -= 1
