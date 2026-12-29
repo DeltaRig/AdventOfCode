@@ -9,9 +9,9 @@
 # 4. 459 — understand periodicity.
 # 5. 28 — know KMP and string optimization.
 
-isValid() {
+best() {
     local s=$1
-    local k=$2
+    local k=1
     local groups=()
 
     for ((i=0; i<${#s}; i++)); do
@@ -26,31 +26,24 @@ isValid() {
             elif [[ "${groups[$group]}" != "$char" ]]; then
                 # If this group has been seen before, but with a different character,
                 # then this is not a valid grouping.
-                return 1
+                ((k++))
+                groups=() # reset groups array
+                #groups[$group]="$char"
+                i=-1 # reset i to -1 so that it becomes 0 in the next iteration of the loop
+                continue
             fi
         fi
         done
+    echo $k
+    return
 }
 
-best() {
-    local s=$1
-    for ((k=1; k<=${#s}; k++)); do
-        (( n % k == 0 )) || continue
-        if isValid "$s" "$k"; then
-            echo "$k"
-            return
-        fi
-    done
-}
-
-c=0
-'''
 while IFS= read -r line; do
     r=$(best "$line")
     #echo "$r line: $line"
     c=$((c + r))
 done < inputMy.txt
 echo "Total instructions part 1: $c"
-'''
-part2=$(tr -d '\n' < inputMy.txt)
-echo "Total instructions part 2: $(best "$part2")"
+
+#part2=$(tr -d '\n' < inputMy.txt)
+#echo "Total instructions part 2: $(best "$part2")"
