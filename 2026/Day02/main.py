@@ -1,7 +1,10 @@
 # Advent of code 2026
 # Daniela Rigoli
 from collections import Counter
+import time
+
 c = "roygbv" 
+
 idx = {char: i for i, char in enumerate(c)} # mapping each char
 
 def waypoint1(ins):
@@ -20,29 +23,32 @@ def waypoint1(ins):
 
     return t
 
-def waypoint2(disp):
-    global c
+def waypoint2(ins):
+    disp = count(ins)
+    c = "rvbgyo"
     pos = 0
     t = 0
+    remaining = len(ins)
 
-    while sum(disp.values()) > 0:
-        d = 6
+    while remaining > 0:
+        for d in range(1, 7):
+            target = (pos - d) % 6
+            color = c[target]
 
-        # Start from the color where the robot is
-        b = c[pos]
-
-        # the best one will be the one with the highest count
-        # but if there are none, we will go to the previous color in the sequence
-        while disp[b] <= 0:
-            pos_busca = (c.index(b) - 1) % 6
-            b = c[pos_busca]
-            d -= 1
-        # move
-        t += d
-        pos = (pos + d) % 6
-        disp[b] -= 1
+            if disp[color] > 0:
+                t += d
+                pos = target
+                disp[color] -= 1
+                remaining -= 1
+                break
 
     return t
+
+def waypoint2Sorting(ins):
+    # sort the colors by order in variable c
+    sorted_colors = sorted(ins, key="rvbgyo".index)
+    return waypoint1(sorted_colors)
+    
 
 def count(line):
     return Counter(line.strip())
@@ -54,5 +60,15 @@ with open("inputMy.txt", "r") as f:
 r = waypoint1(lines[0].strip())
 print("Waypoint part 1:", r)
 
-r = waypoint2(count(lines[0].strip()))
+start = time.time()
+r = waypoint2(lines[0].strip())
+end = time.time()
 print("Waypoint part 2:", r)
+print("Dict Execution time:", end - start)
+
+start = time.time()
+r = waypoint2Sorting(lines[0].strip())
+end = time.time()
+print("Waypoint part 2 sorting:", r)
+print("Sorting Execution time:", end - start)
+
